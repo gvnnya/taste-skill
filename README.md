@@ -39,6 +39,14 @@ The core `design-taste-frontend` skill has three adjustable dials:
 
 Edit these at the top of `skills/design-taste-frontend/SKILL.md` to dial in your taste.
 
+## Brand Palette
+
+| Color | Hex | Role |
+|-------|-----|------|
+| ⬛ Black | `#000000` | Primary text, dark surfaces |
+| 🟦 Blue | `#072AC8` | Accent, CTAs, links |
+| ⬜ White | `#FFFFFF` | Background, light surfaces |
+
 ## Installation
 
 ```bash
