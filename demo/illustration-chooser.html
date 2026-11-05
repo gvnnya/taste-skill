@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Precision Paint — Illustration Chooser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Roboto Mono',monospace;background:#fff;color:#000;padding:40px 20px 100px;-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto}
+
+h1{font-family:'DM Serif Display',serif;font-size:30px;letter-spacing:-.02em;margin-bottom:4px}
+.sub{color:#888;font-size:14px;margin-bottom:32px}
+
+h2{font-family:'DM Serif Display',serif;font-size:22px;letter-spacing:-.02em;margin:40px 0 4px;color:#072AC8}
+h3{font-family:'DM Serif Display',serif;font-size:18px;margin-bottom:8px;letter-spacing:-.01em}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:48px}
+.card{border:1px solid #e0e0e0;border-radius:12px;overflow:hidden}
+.card-head{padding:12px 16px;border-bottom:1px solid #e0e0e0;background:#fafafa;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500}
+.badge{font-size:9px;padding:2px 8px;border-radius:4px;font-weight:500;font-family:'Roboto Mono',monospace}
+.b-blue{background:#072AC8;color:#fff}
+.b-black{background:#000;color:#fff}
+.card-body{padding:16px;display:flex;align-items:center;justify-content:center;min-height:260px}
+.card-body img{max-width:100%;max-height:360px;border-radius:4px}
+
+.selected{outline:3px solid #072AC8;outline-offset:-3px;position:relative}
+.selected::after{content:'SELECTED';position:absolute;top:12px;right:12px;background:#072AC8;color:#fff;font-size:9px;padding:3px 8px;border-radius:4px;font-weight:500}
+
+/* Comparison section */
+.compare{margin-top:20px}
+.compare h2{margin-bottom:12px}
+.compare-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:32px}
+.compare-table th{text-align:left;padding:10px 12px;background:#f8f8ff;border-bottom:2px solid #072AC8;font-weight:500}
+.compare-table td{padding:10px 12px;border-bottom:1px solid #eee}
+.compare-table .check{color:#072AC8;font-weight:bold}
+
+.highlight{background:#f8f8ff;border:1px solid #d0d0ff;border-radius:10px;padding:20px;margin:32px 0;font-size:13px;line-height:1.7}
+.highlight strong{color:#072AC8}
+
+.tap-label{font-size:11px;color:#888;margin-top:6px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Choose your illustration</h1>
+<p class="sub">Which direction fits the brand? Tap to zoom, then let me know.</p>
+
+<!-- Hand-crafted SVGs from demo -->
+<h2>SVG illustrations (hand-crafted)</h2>
+<div class="grid-2">
+  <div class="card selected">
+    <div class="card-head">Variant A <span class="badge b-blue">White + Blue lines</span></div>
+    <div class="card-body" style="background:#fff;padding:24px">
+      <svg viewBox="0 0 400 320" style="max-width:100%;max-height:300px" fill="none">
+        <rect x="20" y="60" width="360" height="240" rx="4" stroke="#072AC8" stroke-width="2" fill="none"/>
+        <rect x="40" y="80" width="130" height="100" rx="2" stroke="#072AC8" stroke-width="1.5" fill="none" opacity=".4"/>
+        <rect x="190" y="80" width="170" height="160" rx="2" stroke="#072AC8" stroke-width="1.5" fill="none" opacity=".4"/>
+        <rect x="240" y="160" width="70" height="60" rx="2" stroke="#072AC8" stroke-width="1.5" fill="none"/>
+        <line x1="275" y1="160" x2="275" y2="220" stroke="#072AC8" stroke-width="1" opacity=".3"/>
+        <line x1="240" y1="190" x2="310" y2="190" stroke="#072AC8" stroke-width="1" opacity=".3"/>
+        <g transform="translate(310,100) rotate(25)">
+          <rect x="0" y="0" width="8" height="60" rx="3" fill="#072AC8" opacity=".6"/>
+          <rect x="-6" y="-8" width="20" height="12" rx="3" fill="#072AC8"/>
+          <circle cx="4" cy="-8" r="3" fill="#072AC8" opacity=".3"/>
+        </g>
+        <circle cx="120" cy="185" r="3" fill="#072AC8" opacity=".15"/>
+        <circle cx="160" cy="195" r="2" fill="#072AC8" opacity=".1"/>
+        <circle cx="350" cy="200" r="4" fill="#072AC8" opacity=".12"/>
+        <rect x="80" y="220" width="20" height="20" rx="2" fill="#072AC8" opacity=".15"/>
+        <rect x="105" y="215" width="20" height="20" rx="2" fill="#072AC8" opacity=".3"/>
+        <rect x="130" y="220" width="20" height="20" rx="2" fill="#072AC8" opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">Variant B <span class="badge b-blue">Blue bg + White lines</span></div>
+    <div class="card-body" style="background:#072AC8;padding:24px">
+      <svg viewBox="0 0 400 320" style="max-width:100%;max-height:300px" fill="none">
+        <rect x="30" y="50" width="340" height="250" rx="6" stroke="white" stroke-width="2" fill="none" opacity=".3"/>
+        <g transform="translate(80,160)">
+          <line x1="0" y1="0" x2="0" y2="80" stroke="white" stroke-width="2.5" opacity=".7"/>
+          <rect x="-10" y="-12" width="20" height="14" rx="4" stroke="white" stroke-width="2" fill="none"/>
+          <path d="M-12 4 L-18 50 L-14 60" stroke="white" stroke-width="2" opacity=".4" fill="none" stroke-linecap="round"/>
+          <path d="M12 4 L18 40 L14 55" stroke="white" stroke-width="2" opacity=".3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(220,130) rotate(-15)">
+          <line x1="0" y1="0" x2="0" y2="70" stroke="white" stroke-width="2" opacity=".5"/>
+          <rect x="-8" y="-10" width="16" height="12" rx="3" stroke="white" stroke-width="1.5" fill="none"/>
+        </g>
+        <circle cx="180" cy="280" r="4" fill="white" opacity=".15"/>
+        <circle cx="200" cy="290" r="3" fill="white" opacity=".1"/>
+        <circle cx="160" cy="285" r="2" fill="white" opacity=".2"/>
+        <g transform="translate(300,200)">
+          <line x1="0" y1="0" x2="0" y2="50" stroke="white" stroke-width="1.5" opacity=".4"/>
+          <path d="M-6-4 C-6-12 6-12 6-4 L6 0 L-6 0 Z" stroke="white" stroke-width="1.5" fill="none" opacity=".5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- Higgsfield generated -->
+<h2>Higgsfield AI illustrations</h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">Image 1: House + tools <span class="badge b-black">nano_banana_2</span></div>
+    <div class="card-body"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_35rBOwD04X5UGr96dQnR7CZsnaL/hf_20260605_002548_04a74f15-52dd-47e4-ba8b-de73f6091200.png"></div>
+  </div>
+  <div class="card">
+    <div class="card-head">Image 2: Roller on wall <span class="badge b-black">seedream_v5_lite</span></div>
+    <div class="card-body"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_35rBOwD04X5UGr96dQnR7CZsnaL/hf_20260605_002638_01d623fc-0323-4f18-aba9-79ba9bd15a64.png"></div>
+  </div>
+  <div class="card">
+    <div class="card-head">Image 3: Painting house <span class="badge b-black">flux_2</span></div>
+    <div class="card-body"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_35rBOwD04X5UGr96dQnR7CZsnaL/hf_20260605_002752_fd5661e8-ef79-4242-9587-bdd9b3bafd88.png"></div>
+  </div>
+</div>
+
+<h2>Comparison</h2>
+<div class="highlight">
+<strong>You said you liked Variant A and Variant B</strong> — those are the hand-crafted SVGs I designed directly in code. Clean, simple, exact brand colors, tiny file size (~2KB).<br><br>
+The Higgsfield images have more detail but the colors aren't exact #072AC8 and the files are larger.<br><br>
+<strong>Which way do you want to go?</strong><br><br>
+<strong>A.</strong> Hand-crafted SVGs (Variant A or B) — clean, exact colors, minimal file size<br>
+<strong>B.</strong> Higgsfield + SVG trace — more detailed illustrations, slightly off-brand color<br>
+<strong>C.</strong> Something else — tell me what to adjust
+</div>
+
+</div>
+</body>
+</html>

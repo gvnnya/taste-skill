@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Precision Paint — Premium Residential Painting, GTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#072AC8;
+  --black:#000000;
+  --white:#FFFFFF;
+  --gray-50:oklch(99% 0.003 265);
+  --gray-100:oklch(96.5% 0.005 265);
+  --gray-200:oklch(92% 0.006 265);
+  --gray-300:oklch(88% 0.007 265);
+  --gray-400:oklch(78% 0.008 265);
+  --gray-500:oklch(65% 0.01 265);
+  --gray-600:oklch(52% 0.012 265);
+  --gray-800:oklch(28% 0.015 265);
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'Roboto Mono','Courier New',monospace;
+  --space-xs:4px;
+  --space-sm:8px;
+  --space-md:16px;
+  --space-lg:24px;
+  --space-xl:32px;
+  --space-2xl:48px;
+  --space-3xl:64px;
+  --space-4xl:96px;
+  --space-5xl:128px;
+  --radius-sm:6px;
+  --radius:10px;
+  --radius-lg:16px;
+--radius-xl:20px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--black);background:var(--white);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.6;padding-bottom:80px}
+
+/* === TOP BAR === */
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:var(--space-md) var(--space-lg);background:var(--white);border-bottom:1px solid var(--gray-200);height:64px}
+.brand{display:flex;align-items:center;gap:var(--space-sm)}
+.logo-mark{width:32px;height:32px;flex-shrink:0}
+.logo-mark svg{display:block;width:100%;height:100%}
+.brand-name{font-family:var(--serif);font-size:20px;letter-spacing:-.02em;color:var(--black);line-height:1}
+.brand-name em{font-style:italic;color:var(--blue)}
+.top-phone{font-size:13px;font-weight:500;color:var(--gray-600);text-decoration:none;display:flex;align-items:center;gap:4px}
+.top-phone:hover{color:var(--blue)}
+
+/* === PAGE SYSTEM === */
+.page{display:none;flex-direction:column;min-height:100vh;padding-top:64px}
+.page.active{display:flex}
+.page-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* === UTILITY === */
+.section-label{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--blue);font-weight:500;margin-bottom:var(--space-md)}
+.section-head{font-family:var(--serif);font-size:clamp(36px,5vw,60px);line-height:1.05;letter-spacing:-.035em;color:var(--black);margin-bottom:var(--space-md)}
+.section-sub{font-size:16px;color:var(--gray-500);line-height:1.7;max-width:540px}
+
+/* === HERO (LOCKED) === */
+.hero{background:var(--gray-50);border-bottom:1px solid var(--gray-200)}
+.hero-inner{max-width:1160px;margin:0 auto;padding:var(--space-3xl) var(--space-lg);display:flex;flex-direction:column;gap:var(--space-2xl)}
+@media(min-width:960px){.hero-inner{flex-direction:row;align-items:center;padding:var(--space-4xl) var(--space-lg);gap:var(--space-3xl)}}
+.hero-visual{flex:1.1;border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 8px 40px rgba(7,42,200,.12)}
+.hero-visual img{width:100%;display:block}
+.hero-text{flex:1;display:flex;flex-direction:column;gap:var(--space-lg)}
+.hero-text .hero-tag{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--blue);font-weight:500}
+.hero-text h1{font-family:var(--serif);font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.035em;color:var(--black)}
+.hero-text .hero-sub{font-size:17px;color:var(--gray-500);line-height:1.7;max-width:460px}
+.est-card{background:var(--white);border-radius:var(--radius-lg);padding:var(--space-xl);border:1px solid var(--gray-200);box-shadow:0 4px 20px rgba(0,0,0,.04);border-top:3px solid var(--blue)}
+.est-search{display:flex;align-items:center;gap:var(--space-sm);background:var(--gray-50);border-radius:var(--radius);padding:18px 22px;margin-bottom:var(--space-lg);cursor:pointer;transition:all .15s;border:1px solid var(--gray-200)}
+.est-search:active{transform:scale(.98)}
+.est-search .esi{font-size:20px;color:var(--blue);width:24px;text-align:center}
+.est-search .estx{flex:1;font-size:15px;color:var(--gray-400);font-weight:400;font-family:var(--sans)}
+.est-search .esd{font-size:14px;color:var(--gray-600);font-weight:500;border-left:1px solid var(--gray-200);padding-left:var(--space-md);font-family:var(--sans)}
+.est-rooms{margin-bottom:var(--space-md)}
+.est-rooms .er-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);font-weight:500;margin-bottom:var(--space-md)}
+.room-track{display:flex;gap:var(--space-xs);overflow-x:auto;scrollbar-width:none;padding-bottom:var(--space-xs)}
+.room-track::-webkit-scrollbar{display:none}
+.room-card{flex:0 0 60px;cursor:pointer;border:none;background:none;text-align:center;transition:all .15s;padding:0}
+.room-card:active{transform:scale(.92)}
+.room-card .rbi{width:48px;height:48px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto;color:var(--white);transition:all .15s;box-shadow:0 2px 8px rgba(7,42,200,.15)}
+.room-card .rbi svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
+.room-card.selected .rbi{background:var(--black);box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.room-card .rbl{font-size:10px;color:var(--gray-500);margin-top:6px;font-weight:500;line-height:1.1;white-space:nowrap}
+.room-card.selected .rbl{color:var(--blue);font-weight:600}
+.est-bar .eb-total{font-family:var(--serif);font-size:38px;line-height:1.1;letter-spacing:-.04em;color:var(--blue)}
+.est-bar .eb-left{display:flex;flex-direction:column}
+.est-bar .eb-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gray-400);font-weight:500}
+.est-bar .eb-cta{background:var(--blue);color:var(--white);border:none;padding:18px 36px;border-radius:var(--radius);font-size:15px;font-weight:500;cursor:pointer;font-family:var(--sans);transition:all .12s;letter-spacing:.02em}
+.est-bar .eb-cta:active{transform:scale(.97)}
+
+/* === OUR STORY === */
+.story-section{position:relative;overflow:hidden;background:var(--white)}
+.story-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.story-bg video{width:100%;height:100%;object-fit:cover;display:block}
+.story-bg .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,transparent 20%,rgba(255,255,255,.45) 40%,rgba(255,255,255,.8) 60%,rgba(255,255,255,.95) 75%,#fff 85%,#fff 100%);pointer-events:none}
+.story-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:var(--space-5xl) var(--space-lg);display:grid;gap:var(--space-2xl)}
+@media(min-width:800px){.story-inner{grid-template-columns:1fr 1fr;gap:var(--space-3xl)}}
+.story-text{display:flex;flex-direction:column;gap:var(--space-lg);background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:var(--space-xl);border-radius:var(--radius-lg)}
+.story-text .body-copy{font-size:15px;color:var(--gray-600);line-height:1.8}
+.story-text .body-copy strong{color:var(--black);font-weight:500}
+.story-stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);align-content:start}
+.stat-card{border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:var(--space-xl);text-align:center}
+.stat-card .stat-num{font-family:var(--serif);font-size:clamp(36px,4vw,52px);color:var(--blue);line-height:1;letter-spacing:-.03em;margin-bottom:var(--space-xs)}
+.stat-card .stat-label{font-size:12px;color:var(--gray-500);font-weight:500;letter-spacing:.02em}
+
+/* === THE ESTIMATOR (blue ocean) === */
+.estimator-section{background:var(--gray-50);border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200)}
+.estimator-inner{max-width:1100px;margin:0 auto;padding:var(--space-5xl) var(--space-lg)}
+.estimator-inner .section-head{margin-bottom:var(--space-md)}
+.estimator-inner .section-sub{margin-bottom:var(--space-2xl)}
+.estimator-features{display:grid;gap:var(--space-lg);margin-bottom:var(--space-2xl)}
+@media(min-width:800px){.estimator-features{grid-template-columns:repeat(3,1fr)}}
+.ef-card{border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:var(--space-xl);background:var(--white)}
+.ef-card .ef-icon{font-size:28px;color:var(--blue);margin-bottom:var(--space-md)}
+.ef-card h3{font-family:var(--serif);font-size:20px;letter-spacing:-.02em;margin-bottom:var(--space-sm)}
+.ef-card p{font-size:14px;color:var(--gray-500);line-height:1.7}
+.ef-card .ef-badge{display:inline-block;margin-top:var(--space-md);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-weight:500;background:var(--gray-50);padding:5px 10px;border-radius:4px}
+
+.estimator-cta{text-align:center;padding:var(--space-xl) 0}
+.estimator-cta p{font-size:15px;color:var(--gray-500);margin-bottom:var(--space-lg);line-height:1.7}
+.estimator-cta .big-btn{display:inline-block;background:var(--blue);color:var(--white);padding:20px 48px;border-radius:var(--radius);font-size:16px;font-weight:500;text-decoration:none;font-family:var(--sans);border:none;cursor:pointer;transition:all .12s;letter-spacing:.02em}
+.estimator-cta .big-btn:active{transform:scale(.97)}
+
+/* === FULL PROCESS === */
+.process-section{background:var(--white)}
+.process-inner{max-width:1100px;margin:0 auto;padding:var(--space-5xl) var(--space-lg)}
+.process-inner .section-head{margin-bottom:var(--space-2xl)}
+.process-steps{display:grid;gap:0;position:relative}
+@media(min-width:800px){.process-steps{gap:0}}
+.process-step{display:grid;gap:var(--space-lg);padding:var(--space-xl) 0;border-bottom:1px solid var(--gray-100);align-items:start}
+@media(min-width:800px){.process-step{grid-template-columns:80px 1fr 120px;gap:var(--space-xl)}}
+.process-step:last-child{border-bottom:none}
+.ps-num{font-family:var(--serif);font-size:32px;font-style:italic;color:var(--gray-200);line-height:1;letter-spacing:-.04em}
+.ps-content h3{font-family:var(--serif);font-size:20px;letter-spacing:-.02em;margin-bottom:var(--space-xs)}
+.ps-content p{font-size:14px;color:var(--gray-500);line-height:1.7}
+.ps-icon{font-size:28px;color:var(--blue);text-align:right;align-self:center}
+@media(min-width:800px){.ps-icon{text-align:center}}
+
+/* === SERVICES === */
+.services-section{background:var(--gray-50);border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200)}
+.services-inner{max-width:1100px;margin:0 auto;padding:var(--space-5xl) var(--space-lg)}
+.services-inner .section-head{margin-bottom:var(--space-md)}
+.services-inner .section-sub{margin-bottom:var(--space-2xl)}
+.serv-grid{display:grid;gap:var(--space-lg)}
+@media(min-width:800px){.serv-grid{grid-template-columns:repeat(2,1fr)}}
+.serv-card{border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:var(--space-xl);background:var(--white);display:flex;flex-direction:column;gap:var(--space-sm)}
+.serv-card .sc-head{display:flex;align-items:center;gap:var(--space-md)}
+.serv-card .sc-head .sci{font-size:24px;color:var(--blue);width:28px;text-align:center}
+.serv-card .sc-head h3{font-family:var(--serif);font-size:19px;letter-spacing:-.02em}
+.serv-card p{font-size:14px;color:var(--gray-500);line-height:1.7}
+.serv-card .sc-tags{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-sm)}
+.serv-card .sc-tag{font-size:10px;background:var(--gray-50);border:1px solid var(--gray-200);padding:4px 10px;border-radius:var(--radius-full);color:var(--gray-500);font-weight:500}
+
+/* === EARLY BIRD === */
+.early-section{background:var(--blue);position:relative;overflow:hidden}
+.early-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(255,255,255,.08) 0%,transparent 70%)}
+.early-inner{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:var(--space-5xl) var(--space-lg);text-align:center}
+.early-inner .section-label{color:rgba(255,255,255,.4)}
+.early-inner h2{font-family:var(--serif);font-size:clamp(32px,5vw,52px);letter-spacing:-.035em;color:var(--white);line-height:1.08;margin-bottom:var(--space-md)}
+.early-inner .early-sub{font-size:16px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:var(--space-xl)}
+.early-details{display:grid;gap:var(--space-md);margin-bottom:var(--space-xl);text-align:left}
+@media(min-width:600px){.early-details{grid-template-columns:1fr 1fr;gap:var(--space-lg)}}
+.early-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:var(--space-lg)}
+.early-item .ei-icon{font-size:20px;color:rgba(255,255,255,.4);margin-bottom:var(--space-sm)}
+.early-item h4{font-family:var(--serif);font-size:17px;color:var(--white);margin-bottom:var(--space-xs);letter-spacing:-.01em}
+.early-item p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.6}
+.early-cta{display:inline-block;background:var(--white);color:var(--blue);padding:20px 44px;border-radius:var(--radius);font-size:16px;font-weight:500;text-decoration:none;font-family:var(--sans);transition:all .12s;letter-spacing:.02em}
+.early-cta:active{transform:scale(.97)}
+.early-footnote{font-size:12px;color:rgba(255,255,255,.35);margin-top:var(--space-md)}
+
+/* === TESTIMONIALS === */
+.testi-section{background:var(--white)}
+.testi-inner{max-width:1100px;margin:0 auto;padding:var(--space-5xl) var(--space-lg)}
+.testi-inner .section-label{text-align:center}
+.testi-inner .section-head{text-align:center;margin-bottom:var(--space-2xl)}
+.testi-track{display:flex;gap:var(--space-lg);overflow-x:auto;scrollbar-width:none;padding:var(--space-xs) 0 var(--space-sm)}
+.testi-track::-webkit-scrollbar{display:none}
+.testi-card{flex:0 0 340px;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:var(--space-xl) var(--space-xl);background:var(--white);position:relative}
+.testi-card::before{content:'"';position:absolute;top:16px;left:20px;font-family:var(--serif);font-size:48px;color:var(--gray-100);line-height:1}
+.testi-card .tq{font-size:15px;line-height:1.7;margin-bottom:var(--space-md);color:var(--gray-800);font-style:italic;padding-top:var(--space-md)}
+.testi-card .ta{font-weight:500;font-size:14px;color:var(--black)}
+.testi-card .tl{font-size:13px;color:var(--gray-400);margin-top:2px}
+
+/* === CTA === */
+.cta-section{background:var(--gray-50);border-top:1px solid var(--gray-200)}
+.cta-inner{max-width:680px;margin:0 auto;padding:var(--space-5xl) var(--space-lg);text-align:center}
+.cta-inner h2{font-family:var(--serif);font-size:clamp(32px,5vw,52px);letter-spacing:-.035em;color:var(--black);line-height:1.05;margin-bottom:var(--space-md)}
+.cta-inner p{font-size:16px;color:var(--gray-500);line-height:1.7;margin-bottom:var(--space-xl)}
+.cta-btn{display:inline-block;background:var(--blue);color:var(--white);padding:20px 44px;border-radius:var(--radius);font-size:16px;font-weight:500;text-decoration:none;font-family:var(--sans);transition:all .12s;letter-spacing:.02em;border:none;cursor:pointer}
+.cta-btn:active{transform:scale(.97)}
+
+/* === FOOTER === */
+.site-footer{background:var(--black);color:rgba(255,255,255,.4);padding:var(--space-2xl) var(--space-lg);text-align:center;font-size:13px;letter-spacing:.02em;line-height:1.8}
+.site-footer strong{color:rgba(255,255,255,.65);font-weight:500}
+.site-footer .footer-tag{font-size:11px;color:rgba(255,255,255,.25);margin-top:var(--space-xs)}
+
+/* === SUB PAGES === */
+.page-inner{max-width:720px;margin:0 auto;padding:var(--space-xl) var(--space-lg) var(--space-3xl)}
+.page-inner .section-head{font-size:clamp(28px,4vw,42px);margin-bottom:var(--space-xs)}
+.page-inner .section-sub{margin-bottom:var(--space-xl)}
+.serv-list{display:flex;flex-direction:column;gap:var(--space-lg)}
+.serv-item{border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:var(--space-xl)}
+.serv-item h3{font-family:var(--serif);font-size:20px;letter-spacing:-.02em;margin-bottom:var(--space-xs)}
+.serv-item .si-icon{font-size:22px;color:var(--blue);margin-bottom:var(--space-sm)}
+.serv-item p{font-size:14px;color:var(--gray-500);line-height:1.7}
+.gall-placeholder{text-align:center;padding:var(--space-5xl) 0;border:2px dashed var(--gray-200);border-radius:var(--radius-lg)}
+.gall-placeholder i{font-size:52px;color:var(--gray-200);display:block;margin-bottom:var(--space-lg)}
+.gall-placeholder p{font-size:15px;color:var(--gray-400);line-height:1.7}
+
+/* === ACCOUNT === */
+.account-wrap{max-width:580px;margin:0 auto;padding:var(--space-2xl) var(--space-lg)}
+.account-wrap .section-head{font-size:clamp(28px,4vw,42px);margin-bottom:var(--space-xs)}
+.account-wrap .section-sub{margin-bottom:var(--space-xl)}
+.acct-form{display:flex;flex-direction:column;gap:var(--space-md);margin-bottom:var(--space-xl)}
+.acct-form label{font-size:13px;font-weight:500;color:var(--gray-800)}
+.acct-form input,.acct-form select{padding:18px 20px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:15px;font-family:var(--sans);width:100%;background:var(--white);color:var(--black);transition:border-color .12s}
+.acct-form input:focus,.acct-form select:focus{outline:none;border-color:var(--blue)}
+.acct-btn{background:var(--blue);color:var(--white);border:none;padding:18px;border-radius:var(--radius);font-size:15px;font-weight:500;cursor:pointer;font-family:var(--sans);transition:all .12s;width:100%;letter-spacing:.02em}
+.acct-btn:active{transform:scale(.98)}
+.saved-quotes{margin-top:var(--space-2xl)}
+.saved-quotes h3{font-family:var(--serif);font-size:20px;letter-spacing:-.02em;margin-bottom:var(--space-md)}
+.sq-empty{font-size:14px;color:var(--gray-400);text-align:center;padding:var(--space-xl) 0}
+.sq-empty i{font-size:36px;display:block;margin-bottom:var(--space-sm);opacity:.5}
+
+/* === BOTTOM NAV === */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--gray-200);display:flex;padding:var(--space-xs) 0 calc(var(--space-xs) + env(safe-area-inset-bottom,0px))}
+.nav-item{flex:1;text-align:center;cursor:pointer;border:none;background:none;font-family:var(--sans);padding:var(--space-xs) 0;transition:opacity .1s}
+.nav-item:active{opacity:.5}
+.nav-item .ni{font-size:22px;display:block;line-height:1;color:var(--gray-300);transition:color .12s}
+.nav-item.active .ni{color:var(--blue)}
+.nav-item .nl{font-size:10px;font-weight:500;color:var(--gray-400);margin-top:3px;transition:color .12s}
+.nav-item.active .nl{color:var(--blue)}
+
+/* === ANIMATIONS === */
+@media(prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(20px);will-change:transform,opacity;transition:opacity .6s cubic-bezier(.25,.75,.5,1),transform .6s cubic-bezier(.25,.75,.5,1)}
+  .reveal-visible{opacity:1;transform:translateY(0)}
+  .reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}.reveal-d4{transition-delay:.4s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .hero-visual{animation:fadeUp .8s cubic-bezier(.25,.75,.5,1) .2s both}
+  .hero-text{animation:fadeUp .7s cubic-bezier(.25,.75,.5,1) .1s both}
+  .est-card{animation:fadeUp .7s cubic-bezier(.25,.75,.5,1) .4s both}
+  .ef-card,.serv-card,.stat-card,.testi-card,.early-item,.process-step{transition:transform .3s cubic-bezier(.25,.75,.5,1),box-shadow .3s cubic-bezier(.25,.75,.5,1)}
+  .ef-card:hover,.serv-card:hover,.stat-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(7,42,200,.06)}
+  .testi-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.04)}
+  .room-card .rbi{transition:transform .2s cubic-bezier(.25,.75,.5,1),box-shadow .2s cubic-bezier(.25,.75,.5,1),background .2s}
+  .room-card:hover .rbi{transform:scale(1.08);box-shadow:0 4px 16px rgba(7,42,200,.25)}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.hero-visual,.hero-text,.est-card{opacity:1;transform:none;animation:none}
+  .ef-card:hover,.serv-card:hover,.testi-card:hover,.room-card:hover .rbi{transform:none;box-shadow:none}
+  .stat-card:hover{transform:none}
+}
+
+/* === OVERLAYS === */
+.cfg-overlay{position:fixed;inset:0;z-index:200;background:var(--white);flex-direction:column;display:none}
+.cfg-overlay.show{display:flex}
+.cfg-head{display:flex;align-items:center;gap:var(--space-sm);padding:16px var(--space-lg);border-bottom:1px solid var(--gray-200);flex-shrink:0}
+.cfg-head button{background:none;border:none;font-size:20px;cursor:pointer;padding:6px;color:var(--black);font-family:var(--sans);line-height:1}
+.cfg-head .cfg-title{font-family:var(--serif);font-size:23px;letter-spacing:-.02em;flex:1}
+.cfg-body{flex:1;overflow-y:auto;padding:var(--space-lg) var(--space-lg) 140px}
+.cfg-group{margin-bottom:var(--space-xl)}
+.cfg-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:500;color:var(--blue);margin-bottom:var(--space-sm)}
+.cfg-options{display:flex;gap:var(--space-sm);flex-wrap:wrap}
+.cfg-chip{padding:16px 20px;border:1.5px solid var(--gray-200);border-radius:var(--radius);background:var(--white);font-size:14px;font-weight:400;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:6px;flex:1;min-width:0;justify-content:center;font-family:var(--sans);color:var(--black);transition:all .1s}
+.cfg-chip:active{transform:scale(.97)}
+.cfg-chip.selected{border-color:var(--blue);color:var(--blue);background:var(--gray-50)}
+.cfg-chip .chip-price{font-size:11px;opacity:.4}
+.cfg-chip .chip-badge{font-size:8px;background:var(--blue);color:var(--white);padding:2px 6px;border-radius:3px;font-weight:500;margin-left:2px}
+.cfg-toggle-row{display:flex;align-items:center;gap:var(--space-md);padding:12px 0;border-bottom:1px solid var(--gray-100);cursor:pointer}
+.cfg-toggle{width:40px;height:24px;border:1.5px solid var(--gray-200);border-radius:14px;position:relative;flex-shrink:0;transition:all .12s}
+.cfg-toggle.on{border-color:var(--blue);background:var(--blue)}
+.cfg-toggle .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--white);transition:all .12s}
+.cfg-toggle.on .knob{left:19px}
+.cfg-toggle-label{flex:1;font-size:14px;color:var(--black)}
+.cfg-toggle-label .cfg-toggle-sub{font-size:11px;color:var(--gray-400)}
+.cfg-toggle-val{font-size:13px;color:var(--blue);font-weight:500;font-family:var(--sans)}
+.qty-btn{width:32px;height:32px;border:1.5px solid var(--gray-200);border-radius:50%;background:var(--white);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--sans);color:var(--black);transition:all .1s}
+.qty-btn:active{background:var(--black);color:var(--white)}
+.qty-val{font-size:15px;font-weight:500;min-width:24px;text-align:center;font-family:var(--sans)}
+.cfg-bottom{position:fixed;bottom:0;left:0;right:0;z-index:10;padding:var(--space-md) var(--space-lg) calc(var(--space-md) + env(safe-area-inset-bottom,0px));background:var(--white);border-top:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between}
+.cfg-bottom .cb-left{display:flex;flex-direction:column}
+.cfg-bottom .cb-sub{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--gray-400);font-weight:500}
+.cfg-bottom .cb-price{font-family:var(--serif);font-size:28px;color:var(--blue);line-height:1.2;letter-spacing:-.03em}
+.cfg-bottom .cb-btn{background:var(--blue);color:var(--white);border:none;padding:18px 36px;border-radius:var(--radius);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;font-family:var(--sans);transition:all .1s;letter-spacing:.02em}
+.cfg-bottom .cb-btn:active{transform:scale(.97)}
+
+/* === QUOTE OVERLAY === */
+.quote-overlay{position:fixed;inset:0;z-index:150;background:var(--white);flex-direction:column;display:none}
+.quote-overlay.show{display:flex}
+.quote-head{display:flex;align-items:center;justify-content:space-between;padding:var(--space-md) var(--space-lg);border-bottom:1px solid var(--gray-200);flex-shrink:0}
+.quote-head h3{font-family:var(--serif);font-size:23px;letter-spacing:-.02em}
+.quote-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--gray-400);padding:6px;font-family:var(--sans);line-height:1}
+.quote-body{flex:1;overflow-y:auto;padding:var(--space-lg) var(--space-lg) 120px}
+.quote-room{border-bottom:1px solid var(--gray-100);padding:var(--space-md) 0}
+.quote-room-header{display:flex;justify-content:space-between;align-items:center}
+.quote-room-name{font-family:var(--serif);font-size:18px;letter-spacing:-.01em}
+.quote-room-price{font-family:var(--serif);font-size:18px;color:var(--blue)}
+.quote-room-detail{font-size:13px;color:var(--gray-400);margin-top:4px}
+.quote-total{border-top:2px solid var(--black);padding:var(--space-md) 0;margin-top:var(--space-md)}
+.quote-total-row{display:flex;justify-content:space-between;align-items:center}
+.quote-total-label{font-weight:500;font-size:15px}
+.quote-total-value{font-family:var(--serif);font-size:32px;color:var(--blue);letter-spacing:-.03em}
+.quote-sub{display:flex;justify-content:space-between;font-size:13px;color:var(--gray-400);padding:4px 0}
+.quote-footer{position:fixed;bottom:0;left:0;right:0;padding:var(--space-md) var(--space-lg) calc(var(--space-md) + env(safe-area-inset-bottom,0px));background:var(--white);border-top:1px solid var(--gray-200);display:flex;gap:var(--space-sm)}
+.quote-footer button{flex:1;padding:18px;border-radius:var(--radius);font-size:15px;font-weight:500;cursor:pointer;text-align:center;font-family:var(--sans);transition:all .1s}
+.quote-footer button:active{transform:scale(.98)}
+.quote-footer .q-sec{background:var(--white);border:1.5px solid var(--gray-200);color:var(--black)}
+.quote-footer .q-pri{background:var(--blue);border:none;color:var(--white)}
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand">
+    <div class="logo-mark">
+      <svg viewBox="0 0 140 140" fill="none">
+        <rect x="2" y="2" width="136" height="136" rx="28" fill="#072AC8"/>
+        <text x="70" y="104" text-anchor="middle" font-family="'DM Serif Display',Georgia,serif" font-size="92" font-weight="400" fill="white">P</text>
+      </svg>
+    </div>
+    <span class="brand-name"><em>Precision</em> Paint</span>
+  </div>
+  <a href="tel:+14165550123" class="top-phone"><i class="las la-phone"></i> (416) 555-0123</a>
+</header>
+
+<div class="page active" id="page-home">
+  <div class="page-scroll">
+
+    <!-- ===== HERO (LOCKED) ===== -->
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-tag">Toronto · Oakville · Mississauga</div>
+          <h1>Premium residential<br>painting, done&nbsp;right.</h1>
+          <p class="hero-sub">Industry-leading warranties, eco-friendly materials, and a transparent quote in under a minute.</p>
+          <div class="est-card">
+            <div class="est-search">
+              <i class="las la-search esi"></i>
+              <span class="estx">Where are we painting?</span>
+              <span class="esd"><i class="lar la-calendar-alt"></i>&ensp;Schedule</span>
+            </div>
+            <div class="est-rooms">
+              <div class="er-label">What are we painting?</div>
+              <div class="room-track" id="roomTrack"></div>
+            </div>
+            <div class="est-bar">
+              <div class="eb-left">
+                <span class="eb-label">Your estimate</span>
+                <span class="eb-total" id="heroTotal">$0</span>
+              </div>
+              <button class="eb-cta" onclick="showQuote()">Get your quote <i class="las la-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_35rBOwD04X5UGr96dQnR7CZsnaL/hf_20260605_010720_e88cd271-2a8c-49da-a46c-04a7e2995a1c.png" alt="">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== OUR STORY ===== -->
+    <div class="story-section">
+      <div class="story-bg">
+        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_35rBOwD04X5UGr96dQnR7CZsnaL/hf_20260605_042640_9af71006-b54a-4c2a-9782-d5fcf14723d4.mp4" muted loop playsinline autoplay></video>
+        <div class="ov"></div>
+      </div>
+      <div class="story-inner">
+        <div class="story-text">
+          <div class="section-label">Our story</div>
+          <h2 class="section-head">Two painters with<br>a better way</h2>
+          <div class="body-copy">
+            <p>We spent the last five years running projects for one of the GTA's top residential painting companies. Between us, that's a decade of experience — every surface, every finish, every type of client. We learned what works and, more importantly, what doesn't.</p>
+            <p style="margin-top:var(--space-md)"><strong>Precision Paint is what happens when you take that experience and build the company you always wished existed.</strong></p>
+            <p style="margin-top:var(--space-md)">No pushy sales calls. No vague estimates that balloon after the job starts. No chasing invoices or waiting days for a callback. We built a system that's transparent from the first click to the final walkthrough — and we stand behind every brushstroke with a 2-year written warranty.</p>
+          </div>
+        </div>
+        <div class="story-stats">
+          <div class="stat-card reveal reveal-d1">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Years combined experience</div>
+          </div>
+          <div class="stat-card reveal reveal-d2">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Homes painted</div>
+          </div>
+          <div class="stat-card reveal reveal-d3">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Founders, hands-on</div>
+          </div>
+          <div class="stat-card reveal reveal-d4">
+            <div class="stat-num">2&nbsp;yr</div>
+            <div class="stat-label">Written warranty</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== THE ESTIMATOR ===== -->
+    <div class="estimator-section">
+      <div class="estimator-inner">
+        <div class="section-label">The game changer</div>
+        <h2 class="section-head">Your quote, built by you —<br>in 60 seconds</h2>
+        <p class="section-sub">No phone tag. No "we'll send a salesperson out." Tap the rooms you want painted, choose your finishes, and see the total instantly. When you're ready, the rest of the process is just as fast.</p>
+        
+        <div class="est-features">
+          <div class="ef-card reveal reveal-d1">
+            <div class="ef-icon"><i class="las la-mouse-pointer"></i></div>
+            <h3>Self-serve estimator</h3>
+            <p>Build your quote on your schedule — 2 AM, Sunday afternoon, during lunch. Pick rooms, sizes, finishes, extras. The price updates live.</p>
+            <span class="ef-badge">No phone call needed</span>
+          </div>
+          <div class="ef-card reveal reveal-d2">
+            <div class="ef-icon"><i class="las la-file-invoice"></i></div>
+            <h3>Formal proposal</h3>
+            <p>When everything looks right, we send you a complete proposal.</p>
+            <span class="ef-badge">Response in seconds</span>
+          </div>
+          <div class="ef-card">
+            <div class="ef-icon"><i class="las la-sync-alt"></i></div>
+            <h3>One-click acceptance</h3>
+            <p>When everything looks right, we send you a formal proposal link. Accept it, pay your deposit online, and we handle the rest — scheduling, materials ordering, and crew dispatch.</p>
+            <span class="ef-badge">No paperwork</span>
+          </div>
+        </div>
+
+        <div class="estimator-cta">
+          <p>Try it now — it takes less than a minute. No email required, no commitment.</p>
+          <button class="big-btn" onclick="document.querySelector('.hero').scrollIntoView({behavior:'smooth'})">Build your estimate <i class="las la-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== THE FULL PROCESS ===== -->
+    <div class="process-section">
+      <div class="process-inner">
+        <div class="section-label">End to end</div>
+        <h2 class="section-head">From estimate to<br>finished walls</h2>
+        
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="ps-num">01</div>
+            <div class="ps-content">
+              <h3>Build your estimate</h3>
+              <p>Use the self-serve estimator above. Pick every room you want painted, choose your finishes, sizes, and extras. The total updates in real time — no surprises.</p>
+            </div>
+            <div class="ps-icon"><i class="las la-mouse-pointer"></i></div>
+          </div>
+          <div class="process-step">
+            <div class="ps-num">02</div>
+            <div class="ps-content">
+              <h3>Chat &amp; confirm</h3>
+              <p>Not sure about something? Text us on WhatsApp. Our agent answers your questions, refines the quote, and generates a formal proposal. You review and accept with one click.</p>
+            </div>
+            <div class="ps-icon"><i class="las la-comment-dots"></i></div>
+          </div>
+          <div class="process-step">
+            <div class="ps-num">03</div>
+            <div class="ps-content">
+              <h3>Secure your slot</h3>
+              <p>Once you accept, we send an automatic deposit request. Pay online — card or e-transfer. No chasing invoices, no paper checks. Your spot is locked the moment it clears.</p>
+            </div>
+            <div class="ps-icon"><i class="las la-lock"></i></div>
+          </div>
+          <div class="process-step">
+            <div class="ps-num">04</div>
+            <div class="ps-content">
+              <h3>Pick your dates</h3>
+              <p>We send you three date options pulled from our real calendar availability. You choose what works. The crew is scheduled, materials are ordered, and a work order is generated — all before we set foot on site.</p>
+            </div>
+            <div class="ps-icon"><i class="las la-calendar-check"></i></div>
+          </div>
+          <div class="process-step">
+            <div class="ps-num">05</div>
+            <div class="ps-content">
+              <h3>We paint + clean</h3>
+              <p>Our crew arrives on time, prepped and ready. We protect your floors and furniture, paint every surface to perfection, and clean up every single day before we leave. No mess, no disruptions.</p>
+            </div>
+            <div class="ps-icon"><i class="las la-paint-roller"></i></div>
+          </div>
+          <div class="process-step">
+            <div class="ps-num">06</div>
+            <div class="ps-content">
+              <h3>Walkthrough + warranty</h3>
+              <p>We walk through every painted surface with you. If anything isn't right, we fix it on the spot. Every job comes with a 2-year written warranty — no fine print.</p>
+            </div>
+            <div class="ps-icon"><i class="las la-shield-alt"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SERVICES ===== -->
+    <div class="services-section">
+      <div class="services-inner">
+        <div class="section-label">What we do</div>
+        <h2 class="section-head">Every surface,<br>every finish</h2>
+        <p class="section-sub">From a single accent wall to a whole-home transformation. Eco-friendly paints, premium materials, and meticulous prep on every job.</p>
+        
+        <div class="serv-grid">
+          <div class="serv-card">
+            <div class="sc-head">
+              <i class="las la-home sci"></i>
+              <h3>Interior Painting</h3>
+            </div>
+            <p>Walls, ceilings, trim, doors, and cabinets. We prep, prime, and apply two coats as standard. Low-VOC paints. Bedrooms, living rooms, kitchens — every room gets the same meticulous treatment.</p>
+            <div class="sc-tags">
+              <span class="sc-tag">Low-VOC</span>
+              <span class="sc-tag">Prep + primer</span>
+              <span class="sc-tag">2-coat standard</span>
+              <span class="sc-tag">Trim &amp; cabinets</span>
+            </div>
+          </div>
+          <div class="serv-card">
+            <div class="sc-head">
+              <i class="las la-tree sci"></i>
+              <h3>Exterior Painting</h3>
+            </div>
+            <p>Siding, stucco, brick, wood, decks, fences, and garage doors. Pressure washing, caulking, and primer included. All paints rated for Canadian winters — freeze-thaw stable and UV-resistant.</p>
+            <div class="sc-tags">
+              <span class="sc-tag">Pressure washing</span>
+              <span class="sc-tag">Winter-rated</span>
+              <span class="sc-tag">Caulking</span>
+              <span class="sc-tag">Decks &amp; fences</span>
+            </div>
+          </div>
+          <div class="serv-card">
+            <div class="sc-head">
+              <i class="las la-palette sci"></i>
+              <h3>Color Consulting</h3>
+            </div>
+            <p>On-site or virtual. We bring physical samples, study lighting throughout the day, and analyse room flow to build a palette that works everywhere. $150 — fully credited back if you book the job.</p>
+            <div class="sc-tags">
+              <span class="sc-tag">On-site or virtual</span>
+              <span class="sc-tag">Physical samples</span>
+              <span class="sc-tag">$150 credited back</span>
+            </div>
+          </div>
+          <div class="serv-card">
+            <div class="sc-head">
+              <i class="las la-gem sci"></i>
+              <h3>Specialty Finishes</h3>
+            </div>
+            <p>Accent walls, fireplaces, built-in shelving, coffered ceilings, wainscoting, and full-home transformations with designer consultation and premium Benjamin Moore paint.</p>
+            <div class="sc-tags">
+              <span class="sc-tag">Accent walls</span>
+              <span class="sc-tag">Fireplaces</span>
+              <span class="sc-tag">Benjamin Moore</span>
+              <span class="sc-tag">White-glove</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== EARLY BIRD ===== -->
+    <div class="early-section">
+      <div class="early-inner">
+        <div class="section-label">Introductory offer</div>
+        <h2>New company.<br>Decade of experience.</h2>
+        <p class="early-sub">Precision Paint is new. Our team isn't. We're offering early-bird pricing on our first 20 projects — the same quality work we've been doing for years, at introductory rates. Full warranty included.</p>
+        
+        <div class="early-details">
+          <div class="early-item">
+            <div class="ei-icon"><i class="las la-percent"></i></div>
+            <h4>Early-bird rates</h4>
+            <p>Our first 20 clients get priority pricing that's 15–20% below our standard rates. Same quality, same warranty — just a launch incentive while we build our reputation under our own name.</p>
+          </div>
+          <div class="early-item">
+            <div class="ei-icon"><i class="las la-star"></i></div>
+            <h4>Priority scheduling</h4>
+            <p>Early clients get first pick of our calendar. Need the job done before the holidays? Before you list your home? We'll make it work.</p>
+          </div>
+          <div class="early-item">
+            <div class="ei-icon"><i class="las la-camera"></i></div>
+            <h4>Feature project</h4>
+            <p>With your permission, we'd feature your home in our portfolio. Professional photography included — and we'll send you the edited shots for your own use.</p>
+          </div>
+          <div class="early-item">
+            <div class="ei-icon"><i class="las la-shield-alt"></i></div>
+            <h4>Extended warranty</h4>
+            <p>Early clients receive our 5-year extended warranty at no extra cost — normally a paid upgrade. Priority service and annual touch-up visits included.</p>
+          </div>
+        </div>
+
+        <a href="#" class="early-cta" onclick="event.preventDefault();document.querySelector('.hero').scrollIntoView({behavior:'smooth'})">Claim early-bird pricing <i class="las la-arrow-right"></i></a>
+        <div class="early-footnote">20 projects remaining at this rate · No obligation, no commitment to book</div>
+      </div>
+    </div>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <div class="testi-section">
+      <div class="testi-inner">
+        <div class="section-label">What clients say</div>
+        <h2 class="section-head">Trusted across the GTA</h2>
+        <div class="testi-track">
+          <div class="testi-card">
+            <div class="tq">The estimator was so easy to use. I had a quote in two minutes and the actual job was flawless.</div>
+            <div class="ta">Sarah M.</div>
+            <div class="tl">Oakville, ON</div>
+          </div>
+          <div class="testi-card">
+            <div class="tq">Professional from start to finish. They transformed our living room and kitchen — the colour consultation was a game changer.</div>
+            <div class="ta">James K.</div>
+            <div class="tl">Toronto, ON</div>
+          </div>
+          <div class="testi-card">
+            <div class="tq">Entire house done in three days. The crew was respectful, clean, and the warranty gave us peace of mind.</div>
+            <div class="ta">Linda R.</div>
+            <div class="tl">Mississauga, ON</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CTA ===== -->
+    <div class="cta-section">
+      <div class="cta-inner">
+        <h2>Ready to transform your home?</h2>
+        <p>Try the estimator — no phone calls, no obligation, no pressure. Build your quote in 60 seconds and see exactly what your project costs.</p>
+        <button class="cta-btn" onclick="document.querySelector('.hero').scrollIntoView({behavior:'smooth'})">Build your estimate <i class="las la-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      Precision Paint &copy; 2026 &ensp;—&ensp; <strong>Premium Residential Painting, GTA</strong><br>
+      <span class="footer-tag">Toronto · Oakville · Mississauga · Burlington</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ===== SERVICES PAGE ===== -->
+<div class="page" id="page-services">
+  <div class="page-scroll">
+    <div class="page-inner">
+      <div class="section-label">Our services</div>
+      <h2 class="section-head">Every surface,<br>every finish</h2>
+      <p class="section-sub">From a single accent wall to a whole-home transformation — backed by industry-leading warranties.</p>
+      <div class="serv-list">
+        <div class="serv-item">
+          <div class="si-icon"><i class="las la-home"></i></div>
+          <h3>Interior Painting</h3>
+          <p>Bedrooms, living rooms, kitchens, bathrooms, hallways, basements. Walls, ceilings, trim, doors, and cabinets. We prep, prime, and apply two coats as standard. Eco-friendly, low-VOC paints included.</p>
+        </div>
+        <div class="serv-item">
+          <div class="si-icon"><i class="las la-tree"></i></div>
+          <h3>Exterior Painting</h3>
+          <p>Siding, stucco, brick, wood, decks, fences, and garage doors. Pressure washing, caulking, and primer included. All paints rated for Canadian winters — freeze-thaw stable and UV-resistant.</p>
+        </div>
+        <div class="serv-item">
+          <div class="si-icon"><i class="las la-palette"></i></div>
+          <h3>Color Consulting</h3>
+          <p>On-site or virtual. We bring physical samples, discuss natural and artificial lighting, analyse room flow, and build a palette that works everywhere. $150 — credited back if you book the job.</p>
+        </div>
+        <div class="serv-item">
+          <div class="si-icon"><i class="las la-shield-alt"></i></div>
+          <h3>Warranties</h3>
+          <p>2-year written warranty on all workmanship. Upgrade to our 5-year extended warranty for priority service and annual touch-ups. No fine print.</p>
+        </div>
+        <div class="serv-item">
+          <div class="si-icon"><i class="las la-wrench"></i></div>
+          <h3>Specialty Finishes</h3>
+          <p>Accent walls, fireplaces, built-in shelving, coffered ceilings, wainscoting, and full-home transformations with designer consultation and premium Benjamin Moore paint.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GALLERY PAGE ===== -->
+<div class="page" id="page-gallery">
+  <div class="page-scroll">
+    <div class="page-inner">
+      <div class="section-label">Our work</div>
+      <h2 class="section-head">Project gallery</h2>
+      <p class="section-sub" style="margin-bottom:var(--space-2xl)">Photos from recent projects across the GTA. We'll add before &amp; after shots as we complete more work under Precision Paint.</p>
+      <div class="gall-placeholder">
+        <i class="las la-camera"></i>
+        <p>Project photos coming soon.<br>We're documenting every job as we go.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ACCOUNT PAGE ===== -->
+<div class="page" id="page-account">
+  <div class="page-scroll">
+    <div class="page-inner">
+      <div class="section-label">Account</div>
+      <h2 class="section-head">Your preferences</h2>
+      <p class="section-sub">Save your quotes, manage your details, and book appointments.</p>
+      <div class="acct-form">
+        <label>Full name</label>
+        <input type="text" placeholder="Your name">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com">
+        <label>Phone</label>
+        <input type="tel" placeholder="(416) 555-0123">
+        <label>Property type</label>
+        <select>
+          <option>Standard home</option>
+          <option>Luxury home</option>
+          <option>Condo / Apartment</option>
+          <option>Commercial</option>
+        </select>
+      </div>
+      <button class="acct-btn"><i class="las la-save"></i>&ensp;Save preferences</button>
+      <div class="saved-quotes">
+        <h3>Saved quotes</h3>
+        <div class="sq-empty">
+          <i class="las la-inbox"></i>
+          No saved quotes yet. Use the estimator to build one.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="goPage('home',this)"><i class="las la-home ni"></i><span class="nl">Home</span></button>
+  <button class="nav-item" onclick="goPage('services',this)"><i class="las la-paint-brush ni"></i><span class="nl">Services</span></button>
+  <button class="nav-item" onclick="showQuote()"><i class="las la-file-invoice ni"></i><span class="nl">Quote</span></button>
+  <button class="nav-item" onclick="goPage('gallery',this)"><i class="las la-images ni"></i><span class="nl">Gallery</span></button>
+  <button class="nav-item" onclick="goPage('account',this)"><i class="las la-user ni"></i><span class="nl">Account</span></button>
+</nav>
+
+<div class="cfg-overlay" id="cfgOverlay">
+  <div class="cfg-head">
+    <button onclick="hideCfg()"><i class="las la-arrow-left"></i></button>
+    <span class="cfg-title" id="cfgTitle"></span>
+  </div>
+  <div class="cfg-body" id="cfgBody"></div>
+  <div class="cfg-bottom">
+    <div class="cb-left">
+      <span class="cb-sub">This room</span>
+      <span class="cb-price" id="cfgPrice">$0</span>
+    </div>
+    <button class="cb-btn" id="cfgBtn" onclick="cfgConfirm()">Add to estimate</button>
+  </div>
+</div>
+
+<div class="quote-overlay" id="quoteOverlay">
+  <div class="quote-head">
+    <h3>Your estimate</h3>
+    <button class="quote-close" onclick="hideQuote()"><i class="las la-times"></i></button>
+  </div>
+  <div class="quote-body" id="quoteBody"></div>
+</div>
+
+<script>
+const P = {
+  tiers:{bedroom:{sizes:[{k:'medium',n:'Medium',p:1150,pop:true},{k:'small',n:'Small',p:950},{k:'large',n:'Large',p:1350},{k:'xl',n:'XL',p:1600}]},living_room:{sizes:[{k:'large',n:'Large',p:1750,pop:true},{k:'standard',n:'Standard',p:1500},{k:'xl',n:'XL',p:2150}]},kitchen:{sizes:[{k:'large',n:'Large',p:1300,pop:true},{k:'standard',n:'Standard',p:1150},{k:'xl',n:'XL',p:1650}]},dining_room:{sizes:[{k:'standard',n:'Standard',p:1200,pop:true},{k:'large',n:'Large',p:1450}]},hallway:{sizes:[{k:'standard',n:'Standard',p:950,pop:true},{k:'long',n:'Long',p:1400}]},staircase:{sizes:[{k:'standard',n:'Standard',p:1100,pop:true},{k:'grand',n:'Grand',p:1700}]}},
+  singles:{full_bathroom:850,powder_room:600,laundry:750,office:1100,foyer:700},
+  coats:[{k:'standard',n:'2-Coat',p:0,pop:true},{k:'refresh',n:'1-Coat',p:-200},{k:'primer',n:'Primer+2',p:250},{k:'deep',n:'3-Coat',p:200}],
+  heights:{'8ft':0,'9ft':100,'10ft':200,'12ft':350},prep:{light:0,moderate:175,heavy:400},
+  surfaces:[{k:'baseboards',n:'Baseboards',r:2.5},{k:'crown',n:'Crown Moulding',r:5.5},{k:'door_frames',n:'Door Frames',r:2.5},{k:'window_frames',n:'Window Frames',r:2.25},{k:'chair_rail',n:'Chair Rail',r:2.75},{k:'wainscoting',n:'Wainscoting',r:2.2}],
+  custom:[{k:'accent',n:'Accent Wall',p:175},{k:'fp',n:'Fireplace',p:250},{k:'builtin',n:'Built-in Shelf',p:275},{k:'closet',n:'Walk-in Closet',p:350},{k:'radiator',n:'Radiator Cover',p:150},{k:'ceil',n:'Specialty Ceiling',p:250}],
+  brackets:[{max:1000,rate:.1},{max:2000,rate:.08}],bracketHigh:.05,minJob:500
+};
+const ROOMS = [
+  {k:'bedroom',n:'Bedroom'},{k:'living_room',n:'Living Room'},{k:'kitchen',n:'Kitchen'},{k:'full_bathroom',n:'Bathroom'},
+  {k:'dining_room',n:'Dining Room'},{k:'hallway',n:'Hallway'},{k:'staircase',n:'Staircase'},{k:'office',n:'Office'},
+  {k:'laundry',n:'Laundry'},{k:'foyer',n:'Exterior'}
+];
+const LICONS = {bedroom:'bed',living_room:'sofa',kitchen:'cooking-pot',full_bathroom:'bath',dining_room:'utensils',hallway:'door-open',staircase:'staircase',office:'monitor',laundry:'washing-machine',foyer:'home'};
+let state={cart:[],editing:null,sel:{}};
+function calcRoomPrice(s){let b=0;if(s.roomType&&s.size){const t=P.tiers[s.roomType];if(t){const sz=t.sizes.find(x=>x.k===s.size);if(sz)b=sz.p}}else if(s.roomType&&P.singles[s.roomType])b=P.singles[s.roomType];return b+(P.coats.find(x=>x.k===(s.coat||'standard'))?.p||0)+(P.heights[s.height||'8ft']||0)+(P.prep[s.prep||'light']||0)}
+function calcAggregate(){if(state.cart.length===0)return{subtotal:0,discount:0,grand:0,hst:0,final:0,deposit:0};const p=state.cart.map(r=>calcRoomPrice(r));let s=Math.max(p.reduce((a,b)=>a+b,0),P.minJob);let r=s,d=0;for(const b of P.brackets){const o=Math.min(r,b.max-(s-r));if(o>0){d+=o*b.rate;r-=o}if(r<=0)break}if(r>0)d+=r*P.bracketHigh;const g=s-d;return{subtotal:s,discount:d,grand,g,hst:g*0.13,final:g*1.13,deposit:g*1.13*0.5}}
+function defaultRoom(k){const t=P.tiers[k];return{roomType:k,size:t?(t.sizes.find(s=>s.pop)?.k||t.sizes[0]?.k):null,coat:'standard',height:'8ft',prep:'light',extras:{},custom:{}}}
+function renderRooms(){document.getElementById('roomTrack').innerHTML=ROOMS.map(r=>{const c=state.cart.find(x=>x.roomType===r.k);const li=LICONS[r.k]||'circle';return`<div class="room-card ${c?'selected':''}"><div class="rbi" onclick="addRoom('${r.k}')"><i data-lucide="${li}"></i></div><div class="rbl">${r.n}</div></div>`}).join('');if(typeof lucide!=='undefined')lucide.createIcons()}
+
+// === SCROLL REVEAL ===
+const ro=new IntersectionObserver((e,d)=>{e.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal-visible');d.unobserve(entry.target)}})},{rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.stat-card,.ef-card,.serv-card,.early-item,.testi-card,.process-step').forEach(el=>{ro.observe(el)});
+
+function updateTotal(){const c=calcAggregate();document.getElementById('heroTotal').textContent=state.cart.length>0?'$'+c.grand.toLocaleString():'$0'}
+function addRoom(k){state.cart.push(defaultRoom(k));state.editing=state.cart.length-1;state.sel={...state.cart[state.editing]};document.getElementById('cfgTitle').textContent=ROOMS.find(x=>x.k===k)?.n||'';document.getElementById('cfgBtn').textContent='Add to estimate';renderRooms();renderConfig();document.getElementById('cfgOverlay').classList.add('show')}
+function hideCfg(){if(state.cart[state.editing]&&!state.cart[state.editing].saved)state.cart.splice(state.editing,1);document.getElementById('cfgOverlay').classList.remove('show');renderRooms();updateTotal()}
+function renderConfig(){const s=state.sel,t=P.tiers[s.roomType];document.getElementById('cfgPrice').textContent='$'+calcRoomPrice(s).toLocaleString();let h='';if(t){h+='<div class="cfg-group"><div class="cfg-label">Size</div><div class="cfg-options">';t.sizes.forEach(sz=>{h+=`<div class="cfg-chip ${s.size===sz.k?'selected':''}" onclick="pick('size','${sz.k}')"><span>${sz.n}</span><span class="chip-price">$${sz.p}</span>${sz.pop?'<span class="chip-badge">Common</span>':''}</div>`});h+='</div></div>'}
+h+='<div class="cfg-group"><div class="cfg-label">Finish</div><div class="cfg-options">';P.coats.forEach(c=>{h+=`<div class="cfg-chip ${s.coat===c.k?'selected':''}" onclick="pick('coat','${c.k}')"><span>${c.n}</span>${c.p!==0?`<span class="chip-price">${c.p>0?'+':''}$${c.p}</span>`:''}${c.pop?'<span class="chip-badge">Rec.</span>':''}</div>`});h+='</div></div>'
++'<div class="cfg-group"><div class="cfg-label">Ceiling height</div><div class="cfg-options">';Object.entries(P.heights).forEach(([k,v])=>{h+=`<div class="cfg-chip ${s.height===k?'selected':''}" onclick="pick('height','${k}')"><span>${k}</span>${v>0?`<span class="chip-price">+$${v}</span>`:''}</div>`});h+='</div></div>'
++'<div class="cfg-group"><div class="cfg-label">Prep work</div><div class="cfg-options">';Object.entries(P.prep).forEach(([k,v])=>{h+=`<div class="cfg-chip ${s.prep===k?'selected':''}" onclick="pick('prep','${k}')"><span>${k.charAt(0).toUpperCase()+k.slice(1)}</span>${v>0?`<span class="chip-price">+$${v}</span>`:''}</div>`});h+='</div></div>'
++'<div class="cfg-group"><div class="cfg-label">Trim & details</div>';P.surfaces.forEach(sf=>{const q=s.extras[sf.k]||0;h+=`<div class="cfg-toggle-row" onclick="toggleExtra('${sf.k}')"><div class="cfg-toggle ${q>0?'on':''}"><div class="knob"></div></div><div class="cfg-toggle-label"><span>${sf.n}</span><div class="cfg-toggle-sub">$${sf.r.toFixed(2)}/LF</div></div>`;if(q>0)h+=`<div class="chip-count" onclick="event.stopPropagation()"><button class="qty-btn" onclick="adjustQty('${sf.k}',-10)"><i class="las la-minus"></i></button><span class="qty-val">${q}</span><button class="qty-btn" onclick="adjustQty('${sf.k}',10)"><i class="las la-plus"></i></button></div>`;else h+=`<span class="cfg-toggle-val">$${sf.r.toFixed(2)}</span>`;h+='</div>'});h+='</div>'
++'<div class="cfg-group"><div class="cfg-label">Extras</div>';P.custom.forEach(ci=>{const on=s.custom[ci.k]||false;h+=`<div class="cfg-toggle-row" onclick="toggleCustom('${ci.k}')"><div class="cfg-toggle ${on?'on':''}"><div class="knob"></div></div><div class="cfg-toggle-label"><span>${ci.n}</span></div><span class="cfg-toggle-val">${on?'+$'+ci.p:'$'+ci.p}</span></div>`});h+='</div>';document.getElementById('cfgBody').innerHTML=h}
+function pick(f,v){state.sel[f]=v;renderConfig()}
+function toggleExtra(k){if(state.sel.extras[k])delete state.sel.extras[k];else state.sel.extras[k]=20;renderConfig()}
+function adjustQty(k,d){const c=state.sel.extras[k]||0,n=Math.max(0,c+d);if(n<=0)delete state.sel.extras[k];else state.sel.extras[k]=n;renderConfig()}
+function toggleCustom(k){if(state.sel.custom[k])delete state.sel.custom[k];else state.sel.custom[k]=true;renderConfig()}
+function cfgConfirm(){state.cart[state.editing]={...state.sel};state.cart[state.editing].saved=true;document.getElementById('cfgOverlay').classList.remove('show');renderRooms();updateTotal()}
+function showQuote(){if(state.cart.length===0){alert('Tap a room above to start your estimate.');return}const c=calcAggregate(),b=document.getElementById('quoteBody');let h='<div style="font-size:12px;color:var(--gray-400);margin-bottom:var(--space-md)">'+state.cart.length+' room'+(state.cart.length!==1?'s':'')+'</div>';state.cart.forEach((item,i)=>{const r=ROOMS.find(x=>x.k===item.roomType),n=r?.n||'',p=calcRoomPrice(item),d=[];if(item.size){const sz=P.tiers[item.roomType]?.sizes.find(x=>x.k===item.size);if(sz)d.push(sz.n)}if(item.coat&&item.coat!=='standard'){const ci=P.coats.find(x=>x.k===item.coat);if(ci)d.push(ci.n)}h+=`<div class="quote-room"><div class="quote-room-header"><span class="quote-room-name">${n}</span><span class="quote-room-price">$${p.toLocaleString()}</span></div><div class="quote-room-detail">${d.join(' · ')}</div></div>`});h+='<div class="quote-total"><div class="quote-sub"><span>Subtotal</span><span>$'+c.subtotal.toLocaleString()+'</span></div>'+(c.discount>0?'<div class="quote-sub" style="color:var(--blue)"><span>Volume discount</span><span>−$'+c.discount.toLocaleString()+'</span></div>':'')+'<div class="quote-total-row"><span class="quote-total-label">Total</span><span class="quote-total-value">$'+c.grand.toLocaleString()+'</span></div><div class="quote-sub"><span>HST (13%)</span><span>$'+c.hst.toLocaleString()+'</span></div><div class="quote-sub" style="color:var(--blue)"><span>Deposit (50%)</span><span>$'+c.deposit.toLocaleString()+'</span></div></div><div class="quote-footer"><button class="q-sec" onclick="hideQuote()">Add more</button><button class="q-pri" onclick="alert(\'Quote submitted. We\'ll follow up via WhatsApp within 24 hours.\')">Submit quote</button></div>';b.innerHTML=h;document.getElementById('quoteOverlay').classList.add('show')}
+function hideQuote(){document.getElementById('quoteOverlay').classList.remove('show')}
+function goPage(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));if(el)el.classList.add('active')}
+renderRooms();updateTotal();
+</script>
+</body>
+</html>
